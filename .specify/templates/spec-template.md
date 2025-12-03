@@ -95,6 +95,13 @@
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
+### Non-Functional Requirements (Informed by Constitution)
+
+- **NFR-001 (Observability)**: System MUST provide structured logs for all key operations.
+- **NFR-002 (CLI)**: If applicable, a CLI MUST be provided to expose core functionality.
+- **NFR-003 (Versioning)**: Any breaking changes MUST be identified and documented.
+- **NFR-004 (Library-First)**: The feature MUST be designed as a self-contained and independently testable library.
+
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]

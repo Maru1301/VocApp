@@ -31,7 +31,13 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **I. Library-First**: Is the feature designed as a self-contained, testable library?
+- **II. CLI Interface**: Does the library expose its functionality via a CLI that supports text-based I/O?
+- **III. Test-First**: Will TDD be used? Are failing tests written before implementation?
+- **IV. Integration Testing**: Are integration tests planned for any new or modified contracts, services, or schemas?
+- **V. Observability**: Is structured logging and debuggability considered in the design?
+- **VI. Versioning**: Is the impact on the project's version number understood? Is a migration plan ready for any breaking changes?
+- **VII. Simplicity**: Is this the simplest solution? Has all complexity been justified?
 
 ## Project Structure
 

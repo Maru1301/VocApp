@@ -1,0 +1,142 @@
+openapi: 3.0.0
+info:
+  title: VocApp API
+  description: API for the Japanese Vocabulary Memorization App
+  version: "1.0.0"
+servers:
+  - url: /api/v1
+paths:
+  /words:
+    get:
+      summary: List all words
+      description: Retrieves a paginated list of the user's dictionary entries, sorted by creation date.
+      responses:
+        '200':
+          description: A list of words.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DictionaryEntry'
+    post:
+      summary: Add a new word
+      description: Creates a new dictionary entry.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewWord'
+      responses:
+        '201':
+          description: Word created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DictionaryEntry'
+  /words/{wordId}:
+    get:
+      summary: Get a word by ID
+      description: Retrieves a single dictionary entry by its unique ID.
+      parameters:
+        - name: wordId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A single word entry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DictionaryEntry'
+    put:
+      summary: Update a word
+      description: Updates an existing dictionary entry.
+      parameters:
+        - name: wordId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewWord'
+      responses:
+        '200':
+          description: Word updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DictionaryEntry'
+    delete:
+      summary: Delete a word
+      description: Deletes a dictionary entry by its ID.
+      parameters:
+        - name: wordId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Word deleted successfully.
+  /search/words:
+    get:
+      summary: Search for words
+      description: Searches for words matching a query in the Japanese word or meaning fields.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A list of matching words.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DictionaryEntry'
+
+components:
+  schemas:
+    DictionaryEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        japaneseWord:
+          type: string
+        meaning:
+          type: string
+        partOfSpeech:
+          type: string
+        memo:
+          type: string
+        creationDate:
+          type: string
+          format: date-time
+        lastModifiedDate:
+          type: string
+          format: date-time
+    NewWord:
+      type: object
+      properties:
+        japaneseWord:
+          type: string
+        meaning:
+          type: string
+        partOfSpeech:
+          type: string
+        memo:
+          type: string
