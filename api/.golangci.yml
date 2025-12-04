@@ -1,0 +1,25 @@
+run:
+  timeout: 5m
+  skip-dirs:
+    - vendor
+linters:
+  enable-all: true
+  disable:
+    - maligned
+    - prealloc
+    - testpackage
+    - gochecknoinits
+    - goconst
+    - gocritic
+    - gocyclo
+    - godox
+    - goerr113
+    - gofumpt
+    - goimports
+    - revive
+    - stylecheck
+linters-settings:
+  govet:
+    check-shadowing: true
+  golint:
+    min-confidence: 0.8
